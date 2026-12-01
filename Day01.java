@@ -11,9 +11,9 @@ public class Day01 {
 
         for (String s : lines) {
             if (frequencies.containsKey(s)) {
-                int key = frequencies.get(s);
-                key++;
-                frequencies.put(s, key);
+                int value = frequencies.get(s);
+                value++;
+                frequencies.put(s, value);
             }
             else {
                 frequencies.put(s, 1);

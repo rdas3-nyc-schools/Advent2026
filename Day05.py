@@ -39,21 +39,8 @@ def do_button(initial_value, button_to_press):
 
 buttons = get_file_data("input_file")[0].split(" ")
 
-values = set([])
-
-for i in range(1, 4):
-    result = list(product(buttons, repeat=i))
-
-    for button_combination in result:
-        value = 0
-        for b in button_combination:
-            value = do_button(value, b)
-        if value < 10000:
-            values.add(value)
-
-print("Part one answer: " + str(sum(values)))
-
 button_presses = [(0, 0)]
+part_one_values = set([])
 part_two_values = set([])
 
 while len(button_presses) != 0:
@@ -64,6 +51,8 @@ while len(button_presses) != 0:
     if value in part_two_values:
         continue
     else:
+        if presses < 4:
+            part_one_values.add(value)
         part_two_values.add(value)
 
     for button in buttons:
@@ -71,4 +60,5 @@ while len(button_presses) != 0:
         if updated_value < 10000:
             button_presses.append((presses + 1, updated_value))
 
+print("Part one answer:", sum(part_one_values))
 print("Part two answer:", sum(part_two_values))

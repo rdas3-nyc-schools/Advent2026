@@ -1,5 +1,4 @@
 import networkx as nx
-import matplotlib.pyplot as plt
 
 
 def get_file_data(file_name):
@@ -52,4 +51,5 @@ for x in range(len3 + 1):
     set3.add(pos3 - x + y*1j)
     set3.add(pos3 - x - y*1j)
 
+# one of these is your answer ... which one? idk .. try them all
 print(set.intersection(set1, set2, set3))

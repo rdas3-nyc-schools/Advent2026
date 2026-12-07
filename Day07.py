@@ -28,8 +28,8 @@ def parse_location_info(s):
     return locations
 
 
-def solve_for_x(s):
-    locations = parse_location_info(s)
+def find_location(locations, target):
+    locations = parse_location_info(locations)
     equations = z3.Solver()
 
     for location_info in locations:
@@ -58,7 +58,7 @@ def solve_for_x(s):
 
     assert(z3.sat == equations.check())
 
-    x, y = (z3.Real('X_x'), z3.Real('X_y'))
+    x, y = (z3.Real(target+'_x'), z3.Real(target+'_y'))
     x = equations.model()[x]
     y = equations.model()[y]
 
@@ -66,5 +66,7 @@ def solve_for_x(s):
     return answer
 
 all_locations = get_file_data("input_file")
-a = solve_for_x(all_locations)
-print("Part two answer:", a)
+part_one = find_location(all_locations, "SHOVEL")
+part_two = find_location(all_locations, "X")
+print("Part one answer:", part_one)
+print("Part two answer:", part_two)

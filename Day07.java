@@ -43,27 +43,11 @@ public class Day07 {
             else if (info.delta) {
                 // B is +17,-161 from A
                 String fromLocation = findLocation(info.fromLocation, locations);
-                String xChange = info.x;
-                String yChange = info.y;
                 int originalX = Integer.parseInt(fromLocation.split(",")[0]);
                 int originalY = Integer.parseInt(fromLocation.split(",")[1]);
-                int xo = Integer.parseInt(xChange.substring(1));
-                int yo = Integer.parseInt(yChange.substring(1));
-                int finalX = 0;
-                int finalY = 0;
-                if (xChange.charAt(0) == '+') {
-                    finalX = originalX + xo;
-                }
-                else {
-                    finalX = originalX - xo;
-                }
-                if (yChange.charAt(0) == '+') {
-                    finalY = originalY + yo;
-                }
-                else {
-                    finalY = originalY - yo;
-                }
-                return finalX + "," + finalY;
+                int xo = Integer.parseInt(info.x);
+                int yo = Integer.parseInt(info.y);
+                return (originalX + xo) + "," + (originalY + yo);
             }
         }
         return "Not found";

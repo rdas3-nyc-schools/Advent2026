@@ -14,13 +14,13 @@ public class Day07 {
         }
 
         System.out.println("Part one answer: " + findLocation("SHOVEL", locations));
-        // Part 2 is some sort of substituion equation?
+        // Part 2 is some sort of substitution equation?
         // still figuring this out
     }
 
     public static String findLocation(String location, HashMap<String, LocationInfo> locations) {
         LocationInfo info = locations.get(location);
-        if (info.known) {
+        if (info.fixed) {
             return info.x + "," + info.y;
         }
         else {
@@ -40,7 +40,7 @@ public class Day07 {
                 return x + "," + y;
             }
 
-            else {
+            else if (info.delta) {
                 // B is +17,-161 from A
                 String fromLocation = findLocation(info.fromLocation, locations);
                 String xChange = info.x;
@@ -66,6 +66,7 @@ public class Day07 {
                 return finalX + "," + finalY;
             }
         }
+        return "Not found";
     }
 
     public static ArrayList<String> getFileData(String fileName) {
@@ -91,25 +92,27 @@ class LocationInfo {
     public String x;
     public String y;
     public boolean between;
+    public boolean delta;
     public String fromLocation;
     public String otherLocation;
-    public boolean known;
+    public boolean fixed;
 
 
     public LocationInfo(String line) {
-        known = false;
+        fixed = false;
         location = line.split(" ")[0];
         if (line.contains("is at")) {
-            known = true;
+            fixed = true;
             x = line.split(" ")[3].split(",")[0];
             y = line.split(" ")[3].split(",")[1];
         }
-        if (line.contains("from")) {
+        else if (line.contains("from")) {
             x = line.split(" ")[2].split(",")[0];
             y = line.split(" ")[2].split(",")[1];
             fromLocation = line.split(" ")[4];
+            delta = true;
         }
-        if (line.contains("between")) {
+        else if (line.contains("between")) {
             between = true;
             fromLocation = line.split(" ")[3];
             otherLocation = line.split(" ")[5];
@@ -124,9 +127,12 @@ class LocationInfo {
             if (between) {
                 return location + " between " + fromLocation + " and " + otherLocation;
             }
-            return location + " at " + x + "," + y + " from " + fromLocation;
-        }
+            if (delta) {
+                return location + " at " + x + "," + y + " from " + fromLocation;
+            }
 
+        }
+        return "";
     }
 }
 

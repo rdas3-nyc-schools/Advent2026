@@ -7,10 +7,10 @@ def get_file_data(file_name):
         data.append(line.rstrip())
     return data
 
-def parse_location_info(s):
+def parse_location_info(raw_data):
     locations = []
 
-    for line in s:
+    for line in raw_data:
         parts = line.split()
 
         if 'is at' in line:

@@ -58,9 +58,8 @@ def find_location(locations, target):
 
     assert(z3.sat == equations.check())
 
-    x, y = (z3.Real(target+'_x'), z3.Real(target+'_y'))
-    x = equations.model()[x]
-    y = equations.model()[y]
+    x = equations.model()[z3.Real(target+'_x')]
+    y = equations.model()[z3.Real(target+'_y')]
 
     answer = str(x) + "," + str(y)
     return answer

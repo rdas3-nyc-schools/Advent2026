@@ -14,8 +14,6 @@ public class Day07 {
         }
 
         System.out.println("Part one answer: " + findLocation("SHOVEL", locations));
-        // Part 2 is some sort of substitution equation?
-        // still figuring this out
     }
 
     public static String findLocation(String location, HashMap<String, LocationInfo> locations) {
@@ -41,7 +39,6 @@ public class Day07 {
             }
 
             else if (info.delta) {
-                // B is +17,-161 from A
                 String fromLocation = findLocation(info.fromLocation, locations);
                 int originalX = Integer.parseInt(fromLocation.split(",")[0]);
                 int originalY = Integer.parseInt(fromLocation.split(",")[1]);

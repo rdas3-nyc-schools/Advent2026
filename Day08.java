@@ -1,9 +1,9 @@
-void main() {
-    String seed = "fbgqtsvj";
-    StringBuilder password = new StringBuilder(seed);
-    int start = 1387;
-    int length = 16;
+public static String seed = "fbgqtsvj";
+public static int start = 1387;
+public static int length = 16;
 
+void main() {
+    StringBuilder password = new StringBuilder(seed);
     int index = 0;
     while (password.length() < (start + length)) {
         String extract = password.substring(index, index + index + 1);
@@ -18,21 +18,21 @@ void main() {
     long partTwoAdd = 100000000000000L;
     StringBuilder partTwoPassword = new StringBuilder();
     for (long i = start + partTwoAdd; i < start + length + partTwoAdd; i++) {
-        partTwoPassword.append(getLetterAt(seed, seed.length(), i));
+        partTwoPassword.append(getLetterAt(i));
     }
     System.out.println("Part two answer: " + partTwoPassword);
 }
 
-public static char getLetterAt(String password, int length, long index) {
-    if (index <= length) {
-        return password.charAt((int) (index - 1));
+public static char getLetterAt(long index) {
+    if (index <= seed.length()) {
+        return seed.charAt((int) (index - 1));
     }
     // First, see how many "iterations" we need to have the correct number of characters
     // I had to look this part up; not sure how you "figure" this out.
-    long n = (long) ((-1 + Math.sqrt(-1 + 8.0 * (index - length))) / 2) + 1;
+    long n = (long) ((-1 + Math.sqrt(-1 + 8.0 * (index - seed.length()))) / 2) + 1;
 
     // Second, figure out how long the String will be at that number of iterations
-    long total = length + n * (n + 1) / 2;
+    long total = seed.length() + n * (n + 1) / 2;
 
-    return getLetterAt(password, password.length(), total + n - index);
+    return getLetterAt(total + n - index);
 }

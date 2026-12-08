@@ -20,7 +20,7 @@ void main() {
     for (long i = start + partTwoAdd; i < start + length + partTwoAdd; i++) {
         partTwoPassword.append(getLetterAt(i));
     }
-    System.out.println("Part two answer: " + partTwoPassword);
+    IO.println("Part two answer: " + partTwoPassword);
 }
 
 public static char getLetterAt(long index) {

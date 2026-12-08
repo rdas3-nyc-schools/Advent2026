@@ -1,5 +1,6 @@
 void main() {
-    StringBuilder password = new StringBuilder("fbgqtsvj");
+    String seed = "fbgqtsvj";
+    StringBuilder password = new StringBuilder(seed);
     int start = 1387;
     int length = 16;
 
@@ -14,11 +15,10 @@ void main() {
     IO.println("Part one answer: " + realPassword);
 
     // reset password
-    password = new StringBuilder("fbgqtsvj");
     long partTwoAdd = 100000000000000L;
     StringBuilder partTwoPassword = new StringBuilder();
     for (long i = start + partTwoAdd; i < start + length + partTwoAdd; i++) {
-        partTwoPassword.append(getLetterAt(password.toString(), password.length(), i));
+        partTwoPassword.append(getLetterAt(seed, seed.length(), i));
     }
     System.out.println("Part two answer: " + partTwoPassword);
 }

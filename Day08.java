@@ -24,15 +24,15 @@ void main() {
 }
 
 public static char getLetterAt(long index) {
-    if (index <= seed.length()) {
-        return seed.charAt((int) (index - 1));
+    while (index > seed.length()) {
+        // First, see how many "iterations" we need to have the correct number of characters
+        long n = (long) ((-1 + Math.sqrt(-1 + 8.0 * (index - seed.length()))) / 2) + 1;
+
+        // Second, figure out how long the String will be at that number of iterations
+        long total = seed.length() + n * (n + 1) / 2;
+
+        // Update index instead of making a recursive call
+        index = total + n - index;
     }
-    // First, see how many "iterations" we need to have the correct number of characters
-    // I had to look this part up; not sure how you "figure" this out.
-    long n = (long) ((-1 + Math.sqrt(-1 + 8.0 * (index - seed.length()))) / 2) + 1;
-
-    // Second, figure out how long the String will be at that number of iterations
-    long total = seed.length() + n * (n + 1) / 2;
-
-    return getLetterAt(total + n - index);
+    return seed.charAt((int) (index - 1));
 }

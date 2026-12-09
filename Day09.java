@@ -15,7 +15,7 @@ void main() {
     String[][] grid = parseGrid(lines);
     while (updateGrid(grid)) { }
     System.out.println("Part one answer: " + computePrintTime(grid));
-    solvePartTwo(grid);
+    completeGrid(grid);
     System.out.println("Part two answer: " + computePrintTime(grid));
 }
 
@@ -221,7 +221,7 @@ public static String[][] parseGrid(ArrayList<String> lines) {
     return grid;
 }
 
-public static boolean solvePartTwo(String[][] grid) {
+public static boolean completeGrid(String[][] grid) {
 
     if (hasInvalidOrPrematureLoop(grid)) {
         return false;
@@ -254,7 +254,7 @@ public static boolean solvePartTwo(String[][] grid) {
     String[][] savedGrid = copyGrid(grid);
     for (String traceChoice : fewestPossibleTraces) {
         grid[targetRow][targetCol] = traceChoice;
-        if (solvePartTwo(grid)) {
+        if (completeGrid(grid)) {
             return true;
         }
         restoreGrid(grid, savedGrid);

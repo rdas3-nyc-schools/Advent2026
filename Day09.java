@@ -13,7 +13,7 @@ void main() {
     lines.addFirst(border);
     lines.addLast(border);
     String[][] grid = parseGrid(lines);
-    while (updateGrid(grid)) { }
+    updateGrid(grid);
     System.out.println("Part one answer: " + computePrintTime(grid));
     completeGrid(grid);
     System.out.println("Part two answer: " + computePrintTime(grid));
@@ -26,7 +26,7 @@ public static boolean updateGrid(String[][] grid) {
                 ArrayList<String> possible = getPossibleTraces(grid, r, c);
                 if (possible.size() == 1) {
                     grid[r][c] = possible.getFirst();
-                    return true;
+                    return updateGrid(grid);
                 }
 
             }
@@ -235,9 +235,6 @@ public static boolean completeGrid(String[][] grid) {
         for (int col = 1; col < grid[0].length - 1; col++) {
             if (grid[row][col].equals(".")) {
                 ArrayList<String> possibleTraces = getPossibleTraces(grid, row, col);
-                if (possibleTraces.isEmpty()) {
-                    return false;
-                }
                 if (fewestPossibleTraces == null || possibleTraces.size() < fewestPossibleTraces.size()) {
                     fewestPossibleTraces = possibleTraces;
                     targetRow = row;
